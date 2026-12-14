@@ -1,5 +1,5 @@
 // Rufat Eyvazli 251ADB127
-// Resources used: <// Resources used: A Tour of Go (https://go.dev/tour/),
+// Resources used: A Tour of Go (https://go.dev/tour/),
 // Go standard library documentation (https://pkg.go.dev/),
 // ChatGPT (https://chatgpt.com/share/6b1efc96-691c-83eb-b37e-764447809eb5).>
 
@@ -21,6 +21,7 @@ const (
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
 // SortChunk (in given.go); merging is your own code.
+//I used chatgpt to understand how sync.WaitGroup coordinates gorourines
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
@@ -82,16 +83,16 @@ func MergeAll(chunks [][]int) []int {
 	current := chunks
 	for len(current) > 1 {
 		next := make([][]int, 0, (len(current)+1)/2)
-		for i := 0; i < len(current); i += 2 {
-			if i+1 < len(current) {
-				next = append(next, MergeTwo(current[i], current[i+1]))
+	for i := 0; i < len(current); i += 2 {
+		if i+1 < len(current) {
+	next = append(next, MergeTwo(current[i], current[i+1]))
 			} else {
-				next = append(next, current[i])
+		next = append(next, current[i])
 			}
 		}
-		current = next
+		 current = next
 	}
-	return MergeTwo(current[0], nil)
+return MergeTwo(current[0], nil)
 
 }
 
@@ -102,8 +103,8 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	for _, chunk := range chunks {
 		wg.Add(1)
 		go func(c []int) {
-			defer wg.Done()
-			sortFn(c)
+	defer wg.Done()
+	 sortFn(c)
 		}(chunk)
 	}
 	wg.Wait()
